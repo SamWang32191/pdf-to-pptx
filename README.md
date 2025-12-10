@@ -5,9 +5,10 @@
 ## 功能特色
 
 - 📄 整份 PDF 轉換為單一 PPTX（預設）
-- � 可選逐頁拆分，每頁產生獨立 PPTX
+- 🔀 可選逐頁拆分，每頁產生獨立 PPTX
 - 🖼️ 透過圖片嵌入方式保留原始 PDF 視覺外觀
-- ⚙️ 可調整輸出解析度 (DPI)
+- 📉 **支援 JPEG 壓縮，有效縮小檔案體積**
+- ⚙️ 可調整輸出解析度 (DPI) 與壓縮品質
 
 ## 系統需求
 
@@ -38,6 +39,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## 檔案大小最佳化
+
+本工具將 PDF 頁面轉換為圖片嵌入 PPTX。為了平衡畫質與檔案大小，預設使用 **JPEG 格式 (Quality 95)**。
+
+若檔案仍然過大，可以：
+1. **降低品質**: 使用 `-q 80` 或更低。
+2. **降低解析度**: 使用 `-d 150` (預設為 200)。
+
 ## 使用方式
 
 ### 基本用法（整份轉換）
@@ -50,7 +59,17 @@ source .venv/bin/activate
 python -m src.main document.pdf
 ```
 
-輸出：`output/document.pptx`（一份 PPTX，包含所有頁面）
+輸出：`output/document.pptx`
+
+### 縮小檔案大小範例
+
+```bash
+# 設定 JPEG 品質為 75 (大幅縮小檔案)
+python -m src.main document.pdf -q 75
+
+# 同時降低解析度與品質
+python -m src.main document.pdf -d 150 -q 70
+```
 
 ### 逐頁拆分模式
 
@@ -61,56 +80,23 @@ python -m src.main document.pdf --split
 
 輸出：`output/document_page_001.pptx`, `output/document_page_002.pptx`, ...
 
-### 進階選項
-
-```bash
-# 指定輸出目錄
-python -m src.main document.pdf -o my_output
-
-# 調整圖片解析度 (預設 200 DPI)
-python -m src.main document.pdf -d 300
-
-# 拆分模式 + 保留暫存的單頁 PDF 檔案
-python -m src.main document.pdf --split --keep-temp
-
-# 查看所有選項
-python -m src.main --help
-```
-
 ### CLI 選項說明
 
 | 選項 | 說明 | 預設值 |
 |------|------|--------|
 | `-o, --output-dir` | 輸出目錄路徑 | `output` |
 | `-d, --dpi` | 圖片解析度 (DPI) | `200` |
+| `-q, --quality` | JPEG 圖片品質 (1-100) | `95` |
 | `--split` | 逐頁拆分，每頁產生獨立 PPTX | `False` |
 | `--keep-temp` | 保留暫存的單頁 PDF (僅 --split 模式) | `False` |
 
-## 輸出範例
+## 已知問題與 FAQ
 
-### 預設模式
+**Q: 為什麼產生的 PPTX 無法編輯文字？**
+A: 本工具採用「轉圖」策略，將 PDF 頁面轉為圖片以確保排版絕對正確。因此文字會變成圖片的一部分。
 
-```
-📄 處理檔案: document.pdf
-🔄 正在轉換為 PPTX...
-
-✅ 轉換完成！
-   輸出檔案: /path/to/output/document.pptx
-```
-
-### 拆分模式
-
-```
-📄 處理檔案: document.pdf
-📂 正在拆分 PDF...
-   ✓ 拆分完成，共 5 頁
-🔄 正在轉換為 PPTX...
-   轉換進度  [####################################]  5/5
-
-✅ 轉換完成！
-   輸出目錄: /path/to/output
-   產生 5 個 PPTX 檔案
-```
+**Q: 檔案還是很大怎麼辦？**
+A: PDF 頁面轉為高解析度圖片確實佔佔空間。建議嘗試 `-q 70`，通常能在肉眼難以察覺差異下大幅縮減體積。
 
 ## 專案結構
 
@@ -127,13 +113,6 @@ pdf-to-pptx/
 ├── run.py             # 入口腳本
 └── README.md
 ```
-
-## 依賴套件
-
-- `pdf2image` - PDF 轉圖片
-- `python-pptx` - 建立 PPTX 檔案
-- `pypdf` - PDF 拆分處理
-- `click` - CLI 框架
 
 ## License
 
