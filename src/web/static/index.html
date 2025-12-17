@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PDF 轉 PPTX 線上轉換工具 - 將 PDF 文件快速轉換為 PowerPoint 簡報">
+    <title>PDF 轉 PPTX 轉換工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <h1>PDF 轉 PPTX</h1>
+            </div>
+            <p class="subtitle">將 PDF 文件快速轉換為 PowerPoint 簡報</p>
+        </header>
+
+        <main class="main">
+            <!-- 上傳區域 -->
+            <section class="upload-section" id="uploadSection">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">📁</div>
+                        <p class="dropzone-text">拖放 PDF 檔案至此處</p>
+                        <p class="dropzone-hint">或點擊選擇檔案</p>
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                    </div>
+                </div>
+                <p class="file-limit">最大檔案大小：50 MB</p>
+            </section>
+
+            <!-- 檔案資訊 -->
+            <section class="file-info" id="fileInfo" hidden>
+                <div class="file-card">
+                    <div class="file-icon">📄</div>
+                    <div class="file-details">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                    </div>
+                    <button class="btn-remove" id="removeFile" title="移除檔案">✕</button>
+                </div>
+            </section>
+
+            <!-- 設定選項 -->
+            <section class="settings-section" id="settingsSection" hidden>
+                <h2 class="section-title">轉換設定</h2>
+                
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="modeSelect">轉換模式</label>
+                        <select id="modeSelect" class="select-input">
+                            <option value="single">整份轉換（單一 PPTX）</option>
+                            <option value="split">逐頁拆分（多個 PPTX）</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="dpiRange">
+                            解析度 (DPI)
+                            <span class="setting-value" id="dpiValue">200</span>
+                        </label>
+                        <input type="range" id="dpiRange" min="100" max="300" value="200" step="10" class="range-input">
+                        <div class="range-labels">
+                            <span>100</span>
+                            <span>300</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="qualityRange">
+                            圖片品質
+                            <span class="setting-value" id="qualityValue">95</span>
+                        </label>
+                        <input type="range" id="qualityRange" min="50" max="100" value="95" step="5" class="range-input">
+                        <div class="range-labels">
+                            <span>50 (較小)</span>
+                            <span>100 (最佳)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-convert" id="convertBtn">
+                    <span class="btn-text">開始轉換</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </section>
+
+            <!-- 進度區域 -->
+            <section class="progress-section" id="progressSection" hidden>
+                <div class="progress-card">
+                    <div class="progress-spinner"></div>
+                    <p class="progress-text" id="progressText">正在轉換...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 完成區域 -->
+            <section class="complete-section" id="completeSection" hidden>
+                <div class="complete-card">
+                    <div class="complete-icon">✅</div>
+                    <h2>轉換完成！</h2>
+                    <p class="complete-hint">檔案已自動下載</p>
+                    <button class="btn-new" id="newConvert">轉換另一個檔案</button>
+                </div>
+            </section>
+
+            <!-- 錯誤區域 -->
+            <section class="error-section" id="errorSection" hidden>
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h2>轉換失敗</h2>
+                    <p class="error-message" id="errorMessage"></p>
+                    <button class="btn-retry" id="retryBtn">重試</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 PDF 轉 PPTX 轉換工具</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

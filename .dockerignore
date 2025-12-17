@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+venv
+ENV
+env
+.eggs
+*.egg-info
+*.egg
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Project specific
+output/
+*.pdf
+*.pptx
+*.zip
+tests/
+plan/
+.agent/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

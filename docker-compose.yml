@@ -1,0 +1,18 @@
+services:
+  pdf-to-pptx:
+    build: .
+    container_name: pdf-to-pptx
+    ports:
+      - "8080:8080"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      # 可選：掛載輸出目錄以便在主機上存取轉換後的檔案
+      - ./output:/app/output
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s

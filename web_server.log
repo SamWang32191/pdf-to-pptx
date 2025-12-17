@@ -1,0 +1,7 @@
+🚀 啟動 PDF 轉 PPTX Web 伺服器...
+📍 開啟瀏覽器訪問: http://localhost:8080
+⏹️  按 Ctrl+C 停止伺服器
+ * Serving Flask app 'src.web.app'
+ * Debug mode: on
+Address already in use
+Port 8080 is in use by another program. Either identify and stop that program, or start the server with a different port.
